@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width: 450px; margin: 40px auto;">
+    <h2>Регистрация покупателя</h2>
+    <form method="post" action="/register">
+        <p><input type="text" name="full_name" placeholder="ФИО" required style="width:100%"></p>
+        <p><input type="email" name="email" placeholder="Email" required style="width:100%"></p>
+        <p><input type="text" name="phone" placeholder="Телефон (+7-...)" required style="width:100%"></p>
+        <p><input type="text" name="address" placeholder="Адрес доставки" required style="width:100%"></p>
+        <p><input type="password" name="password" placeholder="Пароль" required style="width:100%"></p>
+        <button type="submit" style="width:100%">Зарегистрироваться</button>
+    </form>
+</div>
+{% endblock %}

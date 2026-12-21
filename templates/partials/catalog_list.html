@@ -1,0 +1,26 @@
+<div class="grid">
+    {% for game in games %}
+    <div class="card">
+        <span class="badge">Арт. {{ game.article }}</span>
+        <h3>{{ game.title }}</h3>
+        <p><strong>Жанр:</strong> {{ game.genre.name }}<br>
+           <strong>Издатель:</strong> {{ game.publisher.name }}<br>
+           <strong>В наличии:</strong> {{ game.stock_quantity }} шт.</p>
+        <p>{{ game.description or '' }}</p>
+        <h3>{{ game.price }} ₽</h3>
+        {% if user %}
+            {% if game.stock_quantity > 0 %}
+                <form method="post" action="/cart/add/{{ game.id }}">
+                    <button type="submit">В корзину</button>
+                </form>
+            {% else %}
+                <button disabled class="btn-secondary">Нет в наличии</button>
+            {% endif %}
+        {% else %}
+            <a href="/login" class="btn btn-secondary">Войдите для покупки</a>
+        {% endif %}
+    </div>
+    {% else %}
+        <p>По вашему запросу игр не найдено.</p>
+    {% endfor %}
+</div>

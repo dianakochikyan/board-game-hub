@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>BoardGameHub — Магазин настольных игр</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/htmx.min.js"></script>
+</head>
+<body>
+<header>
+    <div><strong>BoardGameHub</strong></div>
+    <nav>
+        <a href="/">Каталог</a>
+        {% if user %}
+            <a href="/cart">Корзина</a>
+            <a href="/orders">Мои заказы</a>
+            {% if user.role.name in ['Менеджер', 'Администратор'] %}
+                <a href="/admin">Управление</a>
+            {% endif %}
+            <span class="badge" style="color:#222; margin-left:15px;">{{ user.full_name }} ({{ user.role.name }})</span>
+            <a href="/logout">Выйти</a>
+        {% else %}
+            <a href="/login">Войти</a>
+            <a href="/register">Регистрация</a>
+        {% endif %}
+    </nav>
+</header>
+<div class="container">
+    {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>

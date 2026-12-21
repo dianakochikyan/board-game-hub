@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Каталог настольных игр</h2>
+<div class="card">
+    <form class="filters" hx-get="/catalog/filter" hx-target="#catalog-container" hx-trigger="change, keyup delay:300ms from:input">
+        <input type="text" name="search" placeholder="Поиск по названию...">
+        <select name="genre_id">
+            <option value="">Все жанры</option>
+            {% for g in genres %}
+                <option value="{{ g.id }}">{{ g.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="publisher_id">
+            <option value="">Все издатели</option>
+            {% for p in publishers %}
+                <option value="{{ p.id }}">{{ p.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="sort">
+            <option value="title_asc">По названию (А-Я)</option>
+            <option value="price_asc">Сначала дешевле</option>
+            <option value="price_desc">Сначала дороже</option>
+        </select>
+    </form>
+</div>
+<div id="catalog-container">
+    {% include "partials/catalog_list.html" %}
+</div>
+{% endblock %}
