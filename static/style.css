@@ -1,0 +1,24 @@
+* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+body { margin: 0; background: #faf3f1; color: #4a2328; }
+header { background: #cb616f; color: #fff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+header a { color: #fff; text-decoration: none; margin-left: 15px; font-weight: 500; }
+header a:hover { color: #eacc83; text-decoration: underline; }
+.container { max-width: 1100px; margin: 25px auto; padding: 0 20px; }
+.container > h2 { color: #4a2328; }
+.card { background: #eed8d5; color: #4a2328; padding: 20px; border-radius: 8px; border: 1px solid #cb616f; box-shadow: 0 4px 10px rgba(203, 97, 111, 0.15); margin-bottom: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+input, select, textarea { padding: 8px 12px; background: #fff; color: #4a2328; border: 1px solid #cb616f; border-radius: 6px; font-size: 14px; }
+button, .btn { background: #cb616f; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 14px; font-weight: 500; }
+button:hover, .btn:hover { background: #b04d5a; }
+.btn-danger { background: #8f3541; }
+.btn-danger:hover { background: #6e242e; }
+.btn-secondary { background: #eacc83; color: #4a2328; border: 1px solid #cb616f; }
+.btn-secondary:hover { background: #dfbe6f; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { padding: 10px; border-bottom: 1px solid #cb616f; text-align: left; }
+th { background: #eacc83; color: #4a2328; }
+.alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 15px; }
+.alert-error { background: #cb616f; color: #fff; border: 1px solid #8f3541; }
+.alert-success { background: #eacc83; color: #4a2328; border: 1px solid #cb616f; }
+.badge { background: #eacc83; color: #4a2328; border: 1px solid #cb616f; padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; }

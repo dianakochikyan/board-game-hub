@@ -5,3 +5,4 @@ psycopg[binary]
 alembic
 jinja2
 python-multipart
+itsdangerous

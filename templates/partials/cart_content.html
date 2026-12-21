@@ -1,0 +1,64 @@
+{% if cart_items %}
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Игра</th>
+                <th>Цена</th>
+                <th>Количество</th>
+                <th>Сумма</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.game.title }} (арт. {{ item.game.article }})</td>
+                <td>{{ item.game.price }} ₽</td>
+                <td>
+                    <button hx-post="/cart/update/{{ item.id }}?action=dec" hx-target="#cart-container">-</button>
+                    <strong style="margin: 0 8px;">{{ item.quantity }}</strong>
+                    <button hx-post="/cart/update/{{ item.id }}?action=inc" hx-target="#cart-container">+</button>
+                </td>
+                <td>{{ item.game.price * item.quantity }} ₽</td>
+                <td>
+                    <button class="btn-danger" hx-post="/cart/remove/{{ item.id }}" hx-target="#cart-container">Удалить</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3>Итого к оплате: {{ total }} ₽</h3>
+</div>
+
+<div class="card">
+    <h3>Оформление заказа</h3>
+    <form method="post" action="/orders/create">
+        <p>
+            <label>Адрес доставки:</label><br>
+            <select name="address_id" style="width:100%; margin-top:5px;">
+                {% for addr in addresses %}
+                    <option value="{{ addr.id }}">{{ addr.address }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>
+            <label>Или введите новый адрес доставки:</label><br>
+            <input type="text" name="new_address" placeholder="г. Сочи, ул. ..." style="width:100%; margin-top:5px;">
+        </p>
+        <p>
+            <label>Способ оплаты:</label><br>
+            <select name="payment_method_id" required style="width:100%; margin-top:5px;">
+                {% for pm in payment_methods %}
+                    <option value="{{ pm.id }}">{{ pm.name }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <button type="submit">Подтвердить заказ</button>
+    </form>
+</div>
+{% else %}
+<div class="card">
+    <p>Корзина пока пуста. Перейдите в <a href="/">каталог</a>, чтобы выбрать игры.</p>
+</div>
+{% endif %}

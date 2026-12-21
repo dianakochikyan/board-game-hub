@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Мои заказы</h2>
+{% for order in orders %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between;">
+        <strong>Заказ №{{ order.id }} от {{ order.created_at.strftime('%d.%m.%Y') }}</strong>
+        <span class="badge">{{ order.status.name }}</span>
+    </div>
+    <p>Адрес: {{ order.address.address }} | Оплата: {{ order.payment_method.name }}</p>
+    <ul>
+        {% for item in order.items %}
+            <li>{{ item.game.title }} — {{ item.quantity }} шт. × {{ item.price_at_order }} ₽</li>
+        {% endfor %}
+    </ul>
+</div>
+{% else %}
+<div class="card"><p>У вас пока нет оформленных заказов.</p></div>
+{% endfor %}
+{% endblock %}
