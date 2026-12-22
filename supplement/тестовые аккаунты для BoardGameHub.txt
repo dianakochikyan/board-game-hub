@@ -1,0 +1,4 @@
+Тестовые аккаунты (пароль 12345):
+Админ: admin@boardgamehub.ru
+Менеджер: manager@boardgamehub.ru
+Покупатель: smirnov@mail.ru
