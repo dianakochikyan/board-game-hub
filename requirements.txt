@@ -6,3 +6,5 @@ alembic
 jinja2
 python-multipart
 itsdangerous
+pytest
+httpx
