@@ -13,6 +13,7 @@
                 <th>Состав</th>
                 <th>Текущий статус</th>
                 <th>Изменить статус</th>
+                <th>Удаление</th>
             </tr>
         </thead>
         <tbody>
@@ -37,11 +38,17 @@
                         <button type="submit">Сохранить</button>
                     </form>
                 </td>
+                <td>
+                    <form method="post" action="/admin/orders/{{ order.id }}/delete" onsubmit="return confirm('Удалить заказ №{{ order.id }}?');">
+                        <button type="submit" class="btn-danger">Удалить</button>
+                    </form>
+                </td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
 </div>
+
 
 {% if user.role.name == 'Администратор' %}
 <div class="card">

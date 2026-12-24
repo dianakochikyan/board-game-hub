@@ -322,13 +322,16 @@ def orders_page(request: Request, db: Session = Depends(get_db)):
         return RedirectResponse(url="/login", status_code=303)
 
     orders = db.query(Order).filter(Order.user_id == user.id).order_by(Order.id.desc()).all()
+    error = request.session.pop("error", None)
     success = request.session.pop("success", None)
     return templates.TemplateResponse(request, "orders.html", {
         "request": request,
         "user": user,
         "orders": orders,
+        "error": error,
         "success": success
     })
+
 
 @app.get("/admin", response_class=HTMLResponse)
 def admin_page(request: Request, db: Session = Depends(get_db)):
@@ -431,4 +434,40 @@ def edit_game(
         request.session["success"] = f"Данные игры «{title}» обновлены"
     else:
         request.session["error"] = "Некорректная цена или остаток товара"
+    return RedirectResponse(url="/admin", status_code=303)
+
+@app.post("/orders/{order_id}/delete")
+def delete_my_order(request: Request, order_id: int, db: Session = Depends(get_db)):
+    user = get_current_user(request, db)
+    if not user:
+        return RedirectResponse(url="/login", status_code=303)
+
+    order = db.query(Order).filter(Order.id == order_id, Order.user_id == user.id).first()
+    if not order:
+        request.session["error"] = "Заказ не найден"
+        return RedirectResponse(url="/orders", status_code=303)
+
+    for item in order.items:
+        item.game.stock_quantity = item.game.stock_quantity + item.quantity
+        db.delete(item)
+
+    db.delete(order)
+    db.commit()
+    request.session["success"] = f"Заказ №{order_id} удалён"
+    return RedirectResponse(url="/orders", status_code=303)
+
+@app.post("/admin/orders/{order_id}/delete")
+def admin_delete_order(request: Request, order_id: int, db: Session = Depends(get_db)):
+    user = get_current_user(request, db)
+    if not user or user.role.name not in ["Менеджер", "Администратор"]:
+        return RedirectResponse(url="/", status_code=303)
+
+    order = db.query(Order).filter(Order.id == order_id).first()
+    if order:
+        for item in order.items:
+            item.game.stock_quantity = item.game.stock_quantity + item.quantity
+            db.delete(item)
+        db.delete(order)
+        db.commit()
+        request.session["success"] = f"Заказ №{order_id} удалён"
     return RedirectResponse(url="/admin", status_code=303)
